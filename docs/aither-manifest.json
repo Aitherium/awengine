@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1",
+  "name": "awengine",
+  "description": "Unified Aither World Engine — tick-based world simulation, narrative continuity checking, sensory dreaming, and latent imagination behind one door.",
+  "url": "https://aitherium.github.io/awengine/",
+  "repository": "https://github.com/Aitherium/awengine",
+  "kind": "tool",
+  "status": "public",
+  "adopt": "Advance a named world with awengine tick, check narrative invariants with awengine continuity, or run latent imagination trajectories with awengine dream.",
+  "pairs_with": [
+    "awmodel",
+    "awpredict",
+    "awneuron",
+    "awharness",
+    "awdk"
+  ],
+  "includes": []
+}

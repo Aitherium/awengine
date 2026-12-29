@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awengine"
+version = "0.1.0"
+description = "Unified Aither World Engine — tick-based world simulation, narrative continuity checking, sensory dreaming, and latent imagination behind one door."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Aitherium" }]
+dependencies = []
+
+[project.optional-dependencies]
+all = [
+    "awmodel>=0.1.0",
+    "awpredict>=0.3.0",
+    "awneuron>=0.1.0",
+]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+awengine = "awengine.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Aitherium/awengine"
+Documentation = "https://aitherium.github.io/awengine/"
+Repository = "https://github.com/Aitherium/awengine.git"
+Issues = "https://github.com/Aitherium/awengine/issues"
+
+[tool.setuptools]
+packages = ["awengine"]
+license-files = ["LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
