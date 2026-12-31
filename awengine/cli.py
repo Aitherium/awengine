@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from typing import Sequence
+from collections.abc import Sequence
 
 from awengine import WorldEngineFacade, __version__
 
@@ -28,6 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tick = sub.add_parser("tick", help="Advance a world by N simulation ticks")
     p_tick.add_argument("--world", default="default", help="World identifier")
     p_tick.add_argument("--steps", type=int, default=1)
+    p_tick.add_argument("--action", default="", help="Optional JSON object describing tick action")
     p_tick.add_argument("--json", action="store_true", dest="as_json")
 
     p_dream = sub.add_parser("dream", help="Roll sensory state forward into an imagined trajectory")
@@ -61,7 +62,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "tick":
-        res = eng.tick(args.world, steps=args.steps)
+        action = None
+        if args.action:
+            try:
+                parsed_action = json.loads(args.action)
+            except ValueError as exc:
+                print(f"awengine: invalid --action JSON: {exc}", file=sys.stderr)
+                return 2
+            if not isinstance(parsed_action, dict):
+                print("awengine: --action must be a JSON object", file=sys.stderr)
+                return 2
+            action = parsed_action
+        res = eng.tick(args.world, steps=args.steps, action=action)
         print(json.dumps(res.to_dict(), indent=2) if args.as_json else json.dumps(res.to_dict()))
         return 0 if res.ok else 1
 
