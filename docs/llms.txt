@@ -5,7 +5,7 @@
 ## Install
 
 ```
-pip install git+https://github.com/Aitherium/awengine.git
+pip install awengine
 ```
 
 ## Composes with
